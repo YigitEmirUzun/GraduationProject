@@ -22,6 +22,7 @@ Shader "Custom/URP_SpriteRimLight"
         _RimIntensity ("Rim Intensity", Range(0, 5)) = 1.5
         _RimSoftness ("Rim Softness", Range(0.1, 3)) = 1
         _RimColorTint ("Rim Color Tint", Color) = (1,1,1,1)
+        _MainRimAmount ("Main (Directional) Rim Amount", Range(0, 2)) = 1
     }
 
     SubShader
@@ -66,6 +67,7 @@ Shader "Custom/URP_SpriteRimLight"
                 half _RimIntensity;
                 half _RimSoftness;
                 half4 _RimColorTint;
+                half _MainRimAmount;
             CBUFFER_END
 
             struct Attributes
@@ -94,6 +96,30 @@ Shader "Custom/URP_SpriteRimLight"
                 return OUT;
             }
 
+            // Verilen ýþýk yönü için kenar deðerini hesaplar (0-1)
+            half ComputeRimEdge(float3 lightDir, float2 uv, half texAlpha,
+                                float3 dp1, float3 dp2, float2 du1, float2 du2, float det,
+                                float d11, float d12, float d22)
+            {
+                // Iþýk yönünü sprite düzleminde UV yönüne çevir
+                float2 rhs = float2(dot(lightDir, dp1), dot(lightDir, dp2));
+                float a = (rhs.x * d22 - rhs.y * d12) / det;
+                float b = (rhs.y * d11 - rhs.x * d12) / det;
+                float2 dirUV = a * du1 + b * du2;
+                float len = length(dirUV);
+                if (len < 1e-6) return 0;
+                dirUV /= len;
+
+                half aMid = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex,
+                                uv + dirUV * _RimWidth * 0.5, 0).a;
+                half aFar = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex,
+                                uv + dirUV * _RimWidth, 0).a;
+
+                // Ben doluyum, ýþýk tarafý boþsa kenardayým
+                half edge = texAlpha * (1.0h - 0.5h * (aMid + aFar));
+                return pow(saturate(edge), _RimSoftness);
+            }
+
             // Tek bir ek ýþýðý iþler: aydýnlatma + rim
             void ProcessLight(Light l, float3 viewDir, float2 uv, half texAlpha,
                               float3 dp1, float3 dp2, float2 du1, float2 du2, float det,
@@ -106,23 +132,8 @@ Shader "Custom/URP_SpriteRimLight"
                 half facing = saturate(dot(l.direction, viewDir) * 0.5h + 0.5h);
                 lighting += l.color * atten * facing * _PointLightAmount;
 
-                // Rim: ýþýk yönünü UV yönüne çevir
-                float2 rhs = float2(dot(l.direction, dp1), dot(l.direction, dp2));
-                float a = (rhs.x * d22 - rhs.y * d12) / det;
-                float b = (rhs.y * d11 - rhs.x * d12) / det;
-                float2 dirUV = a * du1 + b * du2;
-                float len = length(dirUV);
-                if (len < 1e-6) return;
-                dirUV /= len;
-
-                half aMid = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex,
-                                uv + dirUV * _RimWidth * 0.5, 0).a;
-                half aFar = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex,
-                                uv + dirUV * _RimWidth, 0).a;
-
-                half edge = texAlpha * (1.0h - 0.5h * (aMid + aFar));
-                edge = pow(saturate(edge), _RimSoftness);
-
+                half edge = ComputeRimEdge(l.direction, uv, texAlpha,
+                                           dp1, dp2, du1, du2, det, d11, d12, d22);
                 rimTotal += l.color * edge * atten;
             }
 
@@ -134,17 +145,7 @@ Shader "Custom/URP_SpriteRimLight"
                 float3 P = IN.positionWS;
                 float3 viewDir = normalize(_WorldSpaceCameraPos - P);
 
-                // ---------- Sahne ýþýðý ----------
-                half3 lighting = _ShadowColor.rgb;
-                lighting += SampleSH(viewDir) * _AmbientAmount;
-
-                Light mainLight = GetMainLight();
-                half mainFacing = saturate(dot(mainLight.direction, viewDir) * 0.5h + 0.5h);
-                lighting += mainLight.color * mainFacing * _MainLightAmount;
-
-                half3 rimTotal = 0;
-
-                // Ekran türevleri (döngünün dýþýnda hesaplanýr)
+                // Ekran türevleri (döngünün ve ana ýþýðýn dýþýnda hesaplanýr)
                 float3 dp1 = ddx(P);
                 float3 dp2 = ddy(P);
                 float2 du1 = ddx(IN.uv);
@@ -153,6 +154,21 @@ Shader "Custom/URP_SpriteRimLight"
                 float d12 = dot(dp1, dp2);
                 float d22 = dot(dp2, dp2);
                 float det = d11 * d22 - d12 * d12 + 1e-12;
+
+                // ---------- Sahne ýþýðý ----------
+                half3 lighting = _ShadowColor.rgb;
+                lighting += SampleSH(viewDir) * _AmbientAmount;
+
+                half3 rimTotal = 0;
+
+                // Ana (Directional) ýþýk: aydýnlatma + rim
+                Light mainLight = GetMainLight();
+                half mainFacing = saturate(dot(mainLight.direction, viewDir) * 0.5h + 0.5h);
+                lighting += mainLight.color * mainFacing * _MainLightAmount;
+
+                half mainEdge = ComputeRimEdge(mainLight.direction, IN.uv, tex.a,
+                                               dp1, dp2, du1, du2, det, d11, d12, d22);
+                rimTotal += mainLight.color * mainEdge * _MainRimAmount;
 
                 #if defined(_ADDITIONAL_LIGHTS) || defined(_FORWARD_PLUS) || defined(_CLUSTER_LIGHT_LOOP)
 
@@ -190,9 +206,7 @@ Shader "Custom/URP_SpriteRimLight"
                 baseCol.rgb += rimTotal * _RimIntensity * _RimColorTint.rgb;
 
                 // ---------- Hit flash (eski Sprite_Lit graph'ý ile ayný) ----------
-                // 1) Base color flash rengine doðru lerp
                 baseCol.rgb = lerp(baseCol.rgb, _HitFlashColor.rgb, _HitFlashAmount);
-                // 2) Emission: FlashColor * Amount * GlowIntensity (Bloom için parlama)
                 baseCol.rgb += _HitFlashColor.rgb * (_HitFlashAmount * _GlowIntensity);
 
                 return baseCol;

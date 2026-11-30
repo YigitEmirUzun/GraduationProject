@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class PlayerResources : MonoBehaviour
 {
+    private PlayerComponents playerComponents;
     public int soul;
 
     public List<Ults> unlockedUlts = new List<Ults>();
@@ -14,11 +15,27 @@ public class PlayerResources : MonoBehaviour
     public SpecialAttack currentSpecialAttack;
 
     public HealthUIManager healthUIManager;
+    public PlayerHealth playerHealth;
+    public PlayerAttack playerAttack;
+
+    public float ultiCooldown = 0;
+    public float specialCooldown = 0;
 
     private void Awake()
     {
+        playerAttack = GetComponent<PlayerAttack>();
+        playerHealth = GetComponent<PlayerHealth>();
+        playerComponents = GetComponent<PlayerComponents>();
         healthUIManager = FindAnyObjectByType<HealthUIManager>();
         healthUIManager.UpdateSoulsUI(soul);
+    }
+
+    private void Update()
+    {
+        if(ultiCooldown > 0)
+        {
+            ultiCooldown -= Time.deltaTime;
+        }
     }
 
     public void AddSoul(int count)
@@ -45,7 +62,12 @@ public class PlayerResources : MonoBehaviour
 
     public void UseUlti()
     {
-        Debug.Log("Ulti Kullanýldý.");
+        if(playerHealth.currentMana > currentUlti.manaCost && (ultiCooldown <=0))
+        {
+            currentUlti.Activate(this.gameObject, playerComponents);
+            ultiCooldown = currentUlti.coolDown;
+            playerHealth.ConsumeMana(currentUlti.manaCost);
+        }
     }
 
     public void UseSpecial()

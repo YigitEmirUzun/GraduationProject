@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1445d057b12f6f419b60185db7bfcf7, type: 3}
+  m_Name: KnockbackCircleUlt
+  m_EditorClassIdentifier: Assembly-CSharp::KnockbackCircleUlt
+  ultiName: God's Shield
+  description: Knockback
+  rarityWeigth: 60
+  rarity: Common
+  rarityColor: {r: 0.7283019, g: 0.7283019, b: 0.7283019, a: 0}
+  icon: {fileID: 0}
+  coolDown: 5
+  damage: 5
+  knockback: 20
+  manaCost: 10
+  circle: {fileID: 7106139603633885811, guid: c3bbb06d535c7ed439c41700a936b1b4, type: 3}

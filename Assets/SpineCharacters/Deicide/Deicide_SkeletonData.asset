@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: spine-unity::Spine.Unity.SkeletonDataAsset
   atlasAssets:
   - {fileID: 11400000, guid: f2417e47dc8cfed44aa377be3633523c, type: 2}
-  scale: 0.0035
-  skeletonJSON: {fileID: 4900000, guid: 4ca433e8e0e2a6d4db95688599009e19, type: 3}
+  scale: 0.0034
+  skeletonJSON: {fileID: 4900000, guid: c7a86abe072906d44a58b87a5f95b0e5, type: 3}
   isUpgradingBlendModeMaterials: 0
   blendModeMaterials:
     requiresBlendModeMaterials: 0

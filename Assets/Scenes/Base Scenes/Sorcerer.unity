@@ -20,7 +20,7 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.13849445, g: 0.12890705, b: 0.2679245, a: 1}
+  m_AmbientSkyColor: {r: 0.31644174, g: 0.30383047, b: 0.5245282, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
@@ -336,11 +336,76 @@ PrefabInstance:
       propertyPath: m_Name
       value: SceneTranslator
       objectReference: {fileID: 0}
+    - target: {fileID: 5205377481684328508, guid: 0395f407c4599d34d8dae1efda80e1c7, type: 3}
+      propertyPath: sceneToLoad
+      value: City
+      objectReference: {fileID: 0}
+    - target: {fileID: 5205377481684328508, guid: 0395f407c4599d34d8dae1efda80e1c7, type: 3}
+      propertyPath: nextSceneSpawnPoint
+      value: SorcererExit
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0395f407c4599d34d8dae1efda80e1c7, type: 3}
+--- !u!1001 &131278701
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4287582897991065639, guid: 78ec489e8f597d9489cc8030aa9be065, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -8.91
+      objectReference: {fileID: 0}
+    - target: {fileID: 4287582897991065639, guid: 78ec489e8f597d9489cc8030aa9be065, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.3267736
+      objectReference: {fileID: 0}
+    - target: {fileID: 4287582897991065639, guid: 78ec489e8f597d9489cc8030aa9be065, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -4.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 4287582897991065639, guid: 78ec489e8f597d9489cc8030aa9be065, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.92387956
+      objectReference: {fileID: 0}
+    - target: {fileID: 4287582897991065639, guid: 78ec489e8f597d9489cc8030aa9be065, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4287582897991065639, guid: 78ec489e8f597d9489cc8030aa9be065, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.38268343
+      objectReference: {fileID: 0}
+    - target: {fileID: 4287582897991065639, guid: 78ec489e8f597d9489cc8030aa9be065, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4287582897991065639, guid: 78ec489e8f597d9489cc8030aa9be065, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4287582897991065639, guid: 78ec489e8f597d9489cc8030aa9be065, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 4287582897991065639, guid: 78ec489e8f597d9489cc8030aa9be065, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5864151369290695821, guid: 78ec489e8f597d9489cc8030aa9be065, type: 3}
+      propertyPath: m_Name
+      value: ChaosSword
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 78ec489e8f597d9489cc8030aa9be065, type: 3}
 --- !u!1 &142623970
 GameObject:
   m_ObjectHideFlags: 0
@@ -534,6 +599,7 @@ GameObject:
   - component: {fileID: 290273308}
   - component: {fileID: 290273307}
   - component: {fileID: 290273306}
+  - component: {fileID: 290273309}
   m_Layer: 0
   m_Name: Point (4)
   m_TagString: Untagged
@@ -650,6 +716,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &290273309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 290273305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 284908a485f747f44b512ba69dce67a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
+  flickerAmount: 0.1
+  speed: 3
 --- !u!1 &369318863
 GameObject:
   m_ObjectHideFlags: 0
@@ -683,7 +763,7 @@ MonoBehaviour:
   priority: 0
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 11400000, guid: 10fc4df2da32a41aaa32d77bc913491c, type: 2}
+  sharedProfile: {fileID: 11400000, guid: 17391583fba7d5a49b3c0bca1de81550, type: 2}
 --- !u!4 &369318865
 Transform:
   m_ObjectHideFlags: 0
@@ -710,6 +790,7 @@ GameObject:
   - component: {fileID: 387882805}
   - component: {fileID: 387882804}
   - component: {fileID: 387882803}
+  - component: {fileID: 387882806}
   m_Layer: 0
   m_Name: Point (5)
   m_TagString: Untagged
@@ -826,6 +907,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &387882806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387882802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 284908a485f747f44b512ba69dce67a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
+  flickerAmount: 0.1
+  speed: 3
 --- !u!1 &850517761
 GameObject:
   m_ObjectHideFlags: 0
@@ -837,6 +932,7 @@ GameObject:
   - component: {fileID: 850517764}
   - component: {fileID: 850517763}
   - component: {fileID: 850517762}
+  - component: {fileID: 850517765}
   m_Layer: 0
   m_Name: Point (7)
   m_TagString: Untagged
@@ -953,6 +1049,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &850517765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 850517761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 284908a485f747f44b512ba69dce67a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
+  flickerAmount: 0.1
+  speed: 3
 --- !u!1001 &851406453
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1134,10 +1244,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: FadeUICanvas
       objectReference: {fileID: 0}
-    - target: {fileID: 4615133799315089419, guid: d1d0ee424e94fc648883fbebbfddd98a, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8512713405365909180, guid: d1d0ee424e94fc648883fbebbfddd98a, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1239,6 +1345,10 @@ PrefabInstance:
       propertyPath: m_Center.y
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7244594617431201391, guid: 96779c40ccbaf20439e11166ccab2da2, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 8064580000223869048, guid: 96779c40ccbaf20439e11166ccab2da2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.11
@@ -1317,6 +1427,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   hasCameraShaken: 0
+  hasSlowTime: 0
   targetObj: {fileID: 0}
   targetPos: {x: 0, y: 0, z: 0}
   mainCamera: {fileID: 0}
@@ -1906,6 +2017,7 @@ GameObject:
   - component: {fileID: 1246016705}
   - component: {fileID: 1246016704}
   - component: {fileID: 1246016703}
+  - component: {fileID: 1246016706}
   m_Layer: 0
   m_Name: Point (6)
   m_TagString: Untagged
@@ -2022,6 +2134,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1246016706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1246016702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 284908a485f747f44b512ba69dce67a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
+  flickerAmount: 0.1
+  speed: 3
 --- !u!1 &1362439450
 GameObject:
   m_ObjectHideFlags: 0
@@ -2033,6 +2159,7 @@ GameObject:
   - component: {fileID: 1362439453}
   - component: {fileID: 1362439452}
   - component: {fileID: 1362439451}
+  - component: {fileID: 1362439454}
   m_Layer: 0
   m_Name: Point (8)
   m_TagString: Untagged
@@ -2149,6 +2276,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1362439454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1362439450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 284908a485f747f44b512ba69dce67a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
+  flickerAmount: 0.1
+  speed: 3
 --- !u!1 &1493565840
 GameObject:
   m_ObjectHideFlags: 0
@@ -2304,6 +2445,7 @@ GameObject:
   - component: {fileID: 1551680766}
   - component: {fileID: 1551680765}
   - component: {fileID: 1551680764}
+  - component: {fileID: 1551680767}
   m_Layer: 0
   m_Name: Point (9)
   m_TagString: Untagged
@@ -2420,6 +2562,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1551680767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1551680763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 284908a485f747f44b512ba69dce67a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
+  flickerAmount: 0.1
+  speed: 3
 --- !u!65 &1617592040
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2604,6 +2760,7 @@ GameObject:
   - component: {fileID: 1889921556}
   - component: {fileID: 1889921555}
   - component: {fileID: 1889921554}
+  - component: {fileID: 1889921557}
   m_Layer: 0
   m_Name: Point (2)
   m_TagString: Untagged
@@ -2720,6 +2877,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1889921557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1889921553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 284908a485f747f44b512ba69dce67a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
+  flickerAmount: 0.1
+  speed: 3
 --- !u!1 &2065945922
 GameObject:
   m_ObjectHideFlags: 0
@@ -2828,6 +2999,7 @@ GameObject:
   - component: {fileID: 947975550653774499}
   - component: {fileID: 9017117752427655516}
   - component: {fileID: 3309769342289823441}
+  - component: {fileID: 9017117752427655517}
   m_Layer: 0
   m_Name: Point.003
   m_TagString: Untagged
@@ -2875,6 +3047,7 @@ GameObject:
   - component: {fileID: 7150271391984949418}
   - component: {fileID: 8912049513923739504}
   - component: {fileID: 4923027835832659316}
+  - component: {fileID: 8912049513923739505}
   m_Layer: 0
   m_Name: Point.001
   m_TagString: Untagged
@@ -2893,6 +3066,7 @@ GameObject:
   - component: {fileID: 7800219918505363987}
   - component: {fileID: 5958438920615069256}
   - component: {fileID: 6717117998710431351}
+  - component: {fileID: 7800219918505363988}
   m_Layer: 0
   m_Name: Point
   m_TagString: Untagged
@@ -3024,6 +3198,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7800219918505363988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5050422054792444927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 284908a485f747f44b512ba69dce67a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
+  flickerAmount: 0.1
+  speed: 3
 --- !u!108 &8912049513923739504
 Light:
   m_ObjectHideFlags: 0
@@ -3089,6 +3277,20 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &8912049513923739505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4974984521235783944}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 284908a485f747f44b512ba69dce67a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
+  flickerAmount: 0.1
+  speed: 3
 --- !u!108 &9017117752427655516
 Light:
   m_ObjectHideFlags: 0
@@ -3154,6 +3356,20 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &9017117752427655517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3840272112732553885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 284908a485f747f44b512ba69dce67a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
+  flickerAmount: 0.1
+  speed: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -3181,3 +3397,4 @@ SceneRoots:
   - {fileID: 1030118452}
   - {fileID: 1493565842}
   - {fileID: 938424621}
+  - {fileID: 131278701}

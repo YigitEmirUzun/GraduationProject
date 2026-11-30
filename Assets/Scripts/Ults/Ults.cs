@@ -13,8 +13,9 @@ public class Ults : ScriptableObject
     public float damage;
     public float knockback;
 
-    
-    public virtual void Activate()
+    public float manaCost;
+
+    public virtual void Activate(GameObject player, PlayerComponents playerComponents)
     {
 
     }

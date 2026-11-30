@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7ebead4845152042a25dc905302f38c, type: 3}
+  m_Name: ThrowBallUlt
+  m_EditorClassIdentifier: Assembly-CSharp::ThrowBallUlt
+  ultiName: Small Sun
+  description: Small Sun
+  rarityWeigth: 60
+  rarity: Common
+  rarityColor: {r: 0.5849056, g: 0.5849056, b: 0.5849056, a: 0}
+  icon: {fileID: 0}
+  coolDown: 20
+  damage: 30
+  knockback: 10
+  manaCost: 40
+  circle: {fileID: 7106139603633885811, guid: f01f0c812ca0a694d8d3017cb2c7af93, type: 3}

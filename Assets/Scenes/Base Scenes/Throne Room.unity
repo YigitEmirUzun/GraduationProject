@@ -1506,21 +1506,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 517628021225181409, guid: 96779c40ccbaf20439e11166ccab2da2, type: 3}
-      propertyPath: speed
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 1707011253049805558, guid: 96779c40ccbaf20439e11166ccab2da2, type: 3}
-      propertyPath: baseAttackDelay
-      value: 0.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4961059465350290007, guid: 96779c40ccbaf20439e11166ccab2da2, type: 3}
-      propertyPath: m_Interpolate
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4961059465350290007, guid: 96779c40ccbaf20439e11166ccab2da2, type: 3}
-      propertyPath: m_CollisionDetection
-      value: 1
+    - target: {fileID: 4038080953139240612, guid: 96779c40ccbaf20439e11166ccab2da2, type: 3}
+      propertyPath: m_Radius
+      value: 0.78
       objectReference: {fileID: 0}
     - target: {fileID: 8064580000223869048, guid: 96779c40ccbaf20439e11166ccab2da2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1727,7 +1715,7 @@ MonoBehaviour:
   priority: 0
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 11400000, guid: 10fc4df2da32a41aaa32d77bc913491c, type: 2}
+  sharedProfile: {fileID: 11400000, guid: 17391583fba7d5a49b3c0bca1de81550, type: 2}
 --- !u!4 &778583444
 Transform:
   m_ObjectHideFlags: 0
@@ -1984,7 +1972,7 @@ MonoBehaviour:
   mainCamera: {fileID: 0}
   canFollow: 1
   smoothTime: 0.15
-  offset: {x: -16, y: 17, z: -16}
+  offset: {x: -16, y: 17.5, z: -16}
 --- !u!114 &850002469
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3954,6 +3942,10 @@ PrefabInstance:
     - target: {fileID: 2400664899375022692, guid: 0395f407c4599d34d8dae1efda80e1c7, type: 3}
       propertyPath: m_Name
       value: SceneTranslator
+      objectReference: {fileID: 0}
+    - target: {fileID: 5205377481684328508, guid: 0395f407c4599d34d8dae1efda80e1c7, type: 3}
+      propertyPath: sceneToLoad
+      value: City
       objectReference: {fileID: 0}
     - target: {fileID: 5205377481684328508, guid: 0395f407c4599d34d8dae1efda80e1c7, type: 3}
       propertyPath: nextSceneSpawnPoint

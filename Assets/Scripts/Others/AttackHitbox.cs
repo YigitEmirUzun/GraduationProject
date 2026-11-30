@@ -3,9 +3,9 @@ using UnityEngine;
 
 public class AttackHitbox : MonoBehaviour
 {
-    private float damage;
-    private float knockback;
-    private bool isCritical = false;
+    [SerializeField]private float damage;
+    [SerializeField] private float knockback;
+    [SerializeField] private bool isCritical = false;
 
     public float lifeTime;
 

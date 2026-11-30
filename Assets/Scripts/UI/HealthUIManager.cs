@@ -59,7 +59,7 @@ public class HealthUIManager : MonoBehaviour
 
     private void UpdateManaUI(float currentMana, float maxMana, PlayerHealth.ChangeType changeType)
     {
-        healthImage.DOFillAmount(currentMana / maxMana, 0.1f).SetEase(Ease.OutCubic);
+        manaImage.DOFillAmount(currentMana / maxMana, 0.1f).SetEase(Ease.OutCubic);
     }
 
     public void UpdateSoulsUI(int soulCount)

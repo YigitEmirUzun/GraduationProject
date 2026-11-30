@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: EnergyBalllMat
+  m_Shader: {fileID: 4800000, guid: af03484488f25c344ba0e49065f74f74, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Alpha: 1
+    - _EdgeGlow: 1.5
+    - _Fade: 1
+    - _FresnelPower: 2
+    - _GlowIntensity: 1.6
+    - _GlowPower: 5
+    - _GlowSize: 0.24
+    - _NoiseScale: 4
+    - _NoiseSpeed: 0.8
+    - _NoiseStrength: 0.6
+    - _SoftEdge: 0.4
+    m_Colors:
+    - _Color: {r: 4.0052357, g: 3.2501307, b: 0.89928836, a: 1}
+    - _CoreColor: {r: 1, g: 0.91386527, b: 0.05098039, a: 1}
+    - _GlowColor: {r: 4.0052357, g: 3.3278384, b: 0, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

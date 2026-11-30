@@ -29,11 +29,12 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AmbientAmount: 1
+    - _AmbientAmount: 1.2
     - _GlowIntensity: 3
     - _HitFlashAmount: 0
     - _LightInfluence: 1
     - _MainLightAmount: 0.6
+    - _MainRimAmount: 0.7
     - _PointLightAmount: 2
     - _RimIntensity: 1
     - _RimSoftness: 2

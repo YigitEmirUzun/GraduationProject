@@ -25,11 +25,11 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _DepthThreshold: 0.1
+    - _DepthThreshold: 0.05
     - _FadeEnd: 500000
     - _FadeStart: 400000
-    - _NormalThreshold: 1.5
-    - _Thickness: 2
+    - _NormalThreshold: 2
+    - _Thickness: 1
     m_Colors:
     - _LineColor: {r: 0.049999982, g: 0.049999982, b: 0.079999976, a: 1}
   m_BuildTextureStacks: []

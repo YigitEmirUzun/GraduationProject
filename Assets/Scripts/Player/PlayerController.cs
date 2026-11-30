@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour
 
     private PlayerAttack playerAttack;
     private PlayerResources playerResources;
+    private PlayerAnimations playerAnimations;
     public GameObject sprite;
 
     public bool canMove = true;
@@ -19,7 +20,7 @@ public class PlayerController : MonoBehaviour
     public float currentSpeed;
     public Rigidbody rb;
 
-    Vector2 moveInput;
+    public Vector2 moveInput;
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -38,6 +39,7 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         playerAttack = GetComponent<PlayerAttack>();
         playerResources = GetComponent<PlayerResources>();
+        playerAnimations = GetComponent<PlayerAnimations>();
     }
 
     void Update()
@@ -51,13 +53,16 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        // Hareket Sistemi [z eksenindeki hýza + 3 ekliyorum kamera açýsýndan dolayý.](Kameranýn açýsý yüzünden karakterin x ekseni hýzý daha fazla gibi gözüküyor)
+        // Hareket Sistemi [z eksenindeki hýza + 3 ekliyorum kamera acisindan dolayi.](Kameranýn acisi yüzünden karakterin x ekseni hizi daha fazla gibi gözüküyor)
         
         Vector3 direction = transform.right * moveInput.x * currentSpeed + transform.forward * moveInput.y * (currentSpeed + 3);
         if (canMove)
         {
             rb.linearVelocity = new Vector3(direction.x, rb.linearVelocity.y, direction.z);
-        }
+            
+        }    
+
+        AnimationConditions();
     }
 
     private void OnEnable()
@@ -87,6 +92,18 @@ public class PlayerController : MonoBehaviour
             sprite.transform.localScale = new Vector3(1, 1, 1);
         }
         else if(moveInput.x < -0.5) { sprite.transform.localScale = new Vector3(-1, 1, 1); }
+    }
+
+    public void AnimationConditions()
+    {
+        if ((moveInput.x != 0 || moveInput.y != 0) && !playerAttack.attacking)
+        {
+            playerAnimations.currentState = PlayerAnimations.PlayerState.Run;
+        }
+        else if (moveInput.x == 0 && moveInput.y == 0 && !playerAttack.attacking)
+        {
+            playerAnimations.currentState = PlayerAnimations.PlayerState.Idle;
+        }
     }
 
     // Button Functions

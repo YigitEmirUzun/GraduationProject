@@ -32,12 +32,13 @@ Material:
     - _AmbientAmount: 1
     - _GlowIntensity: 3
     - _HitFlashAmount: 0
-    - _LightInfluence: 1
+    - _LightInfluence: 0.9
     - _MainLightAmount: 0.6
+    - _MainRimAmount: 0.5
     - _PointLightAmount: 2
-    - _RimIntensity: 1
-    - _RimSoftness: 2
-    - _RimWidth: 0.03
+    - _RimIntensity: 0.5
+    - _RimSoftness: 3
+    - _RimWidth: 0.01
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _HitFlashColor: {r: 1, g: 1, b: 1, a: 1}

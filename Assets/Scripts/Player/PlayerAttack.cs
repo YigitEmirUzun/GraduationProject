@@ -20,6 +20,7 @@ public class PlayerAttack : MonoBehaviour
     public Transform spawnPos;
 
     public PlayerController playerController;
+    public PlayerAnimations playerAnimations;
     public SwordFollow swordFollow;
 
     
@@ -27,10 +28,12 @@ public class PlayerAttack : MonoBehaviour
     public bool exploit = false;
     public float exploitTime = 0.5f;
     public bool isCritical;
+    public bool attacking;
 
     private void Awake()
     {
         playerController = GetComponent<PlayerController>();
+        playerAnimations = GetComponent<PlayerAnimations>();
         swordFollow = FindAnyObjectByType<SwordFollow>();
         
         currentDamage = baseDamage;
@@ -56,6 +59,8 @@ public class PlayerAttack : MonoBehaviour
     {
         if (canAttack)
         {
+            attacking = true;
+            playerAnimations.currentState = PlayerAnimations.PlayerState.Attack;
             swordFollow.Attack();
             StartCoroutine(StopMovementRoutine());
             StartCoroutine(AttackSpeedRoutine());
@@ -76,14 +81,15 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
-    IEnumerator AttackSpeedRoutine()
+    public IEnumerator AttackSpeedRoutine()
     {
         canAttack = false;
         yield return new WaitForSeconds(currentAttackDelay);
+        attacking = false;
         canAttack = true;
     }
 
-    IEnumerator StopMovementRoutine()
+    public IEnumerator StopMovementRoutine()
     {
         playerController.canMove = false;
         playerController.rb.linearVelocity = Vector3.zero;
@@ -96,7 +102,9 @@ public class PlayerAttack : MonoBehaviour
     IEnumerator ExploitRoutine()
     {
         exploit = true;
+        canAttack = false;
         yield return new WaitForSeconds(exploitTime);
+        canAttack = true;
         exploit = false;
     }
 
