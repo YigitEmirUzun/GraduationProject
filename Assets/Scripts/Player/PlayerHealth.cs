@@ -48,7 +48,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     // Mana maxMana dan fazla olursa maxMana'ya eþitle.
     public void RestoreMana(float manaAmount)
     {
-        currentMana = Mathf.Min(currentMana + manaAmount,maxMana);
+        currentMana = Mathf.Min((currentMana + manaAmount),maxMana);
         OnManaChange?.Invoke(currentMana, maxMana, ChangeType.Increase);
     }
 

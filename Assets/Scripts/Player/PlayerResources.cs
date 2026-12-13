@@ -26,8 +26,9 @@ public class PlayerResources : MonoBehaviour
         playerAttack = GetComponent<PlayerAttack>();
         playerHealth = GetComponent<PlayerHealth>();
         playerComponents = GetComponent<PlayerComponents>();
-        healthUIManager = FindAnyObjectByType<HealthUIManager>();
         healthUIManager.UpdateSoulsUI(soul);
+
+        healthUIManager.currentUlti = currentUlti;
     }
 
     private void Update()
@@ -35,6 +36,10 @@ public class PlayerResources : MonoBehaviour
         if(ultiCooldown > 0)
         {
             ultiCooldown -= Time.deltaTime;
+        }
+        else if(ultiCooldown < 0)
+        {
+            ultiCooldown = 0;
         }
     }
 

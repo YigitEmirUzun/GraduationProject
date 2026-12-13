@@ -56,6 +56,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2dbce044793db7e45a28fd6c4a8a70e9, type: 2}
   - {fileID: 11400000, guid: 469143fc64aad794d9299b7b37f8dbf3, type: 2}
   - {fileID: 11400000, guid: 6cc722c58877ab34ba3dbaa64cfc7372, type: 2}
+  - {fileID: 11400000, guid: 96f1e8a31f5c219408dc50d8c6e5eaed, type: 2}
+  - {fileID: 11400000, guid: 10d50f1f01f5a8f4cbf3e7d6f04d5015, type: 2}
   currentRewardPool:
   - {fileID: 11400000, guid: ea0f949daa5d5a7428e7e0c9cb863f64, type: 2}
   - {fileID: 11400000, guid: 2dbce044793db7e45a28fd6c4a8a70e9, type: 2}

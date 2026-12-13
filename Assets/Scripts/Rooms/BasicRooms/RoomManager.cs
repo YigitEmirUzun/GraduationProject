@@ -24,6 +24,7 @@ public class RoomManager : MonoBehaviour
     private bool isChangingWave = false;
 
     public RewardManager rewardManager;
+    private RoomTranslator translator;
 
 
     private void Awake()
@@ -33,6 +34,7 @@ public class RoomManager : MonoBehaviour
         waveCount = Random.Range(minWaveCount, maxWaveCount);
         currentWave = 1;
         rewardManager = FindFirstObjectByType<RewardManager>();
+        translator = FindAnyObjectByType<RoomTranslator>();
     }
 
     private void Start()
@@ -96,8 +98,14 @@ public class RoomManager : MonoBehaviour
         else
         {
             Debug.Log("Oda Bitti");
-            yield return new WaitForSeconds(2f);
+            yield return new WaitForSecondsRealtime(0.18f);
+            Time.timeScale = 0.02f;
+            yield return new WaitForSecondsRealtime(3f);
+            Time.timeScale = 1f;
+            yield return new WaitForSecondsRealtime(0.5f);
             rewardManager.ShowRewards();
+            yield return new WaitForSeconds(1f);
+            translator.isOpen = true;
         }
     }
 

@@ -1506,9 +1506,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 4038080953139240612, guid: 96779c40ccbaf20439e11166ccab2da2, type: 3}
-      propertyPath: m_Radius
-      value: 0.78
+    - target: {fileID: 7244594617431201391, guid: 96779c40ccbaf20439e11166ccab2da2, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7253270549486320438, guid: 96779c40ccbaf20439e11166ccab2da2, type: 3}
+      propertyPath: initialSkinName
+      value: right
       objectReference: {fileID: 0}
     - target: {fileID: 8064580000223869048, guid: 96779c40ccbaf20439e11166ccab2da2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2269,6 +2273,22 @@ PrefabInstance:
     - target: {fileID: 5864151369290695821, guid: 78ec489e8f597d9489cc8030aa9be065, type: 3}
       propertyPath: m_Name
       value: ChaosSword
+      objectReference: {fileID: 0}
+    - target: {fileID: 6025952916344356880, guid: 78ec489e8f597d9489cc8030aa9be065, type: 3}
+      propertyPath: m_Size.x
+      value: 3.91
+      objectReference: {fileID: 0}
+    - target: {fileID: 6025952916344356880, guid: 78ec489e8f597d9489cc8030aa9be065, type: 3}
+      propertyPath: m_Size.y
+      value: 10.24
+      objectReference: {fileID: 0}
+    - target: {fileID: 6025952916344356880, guid: 78ec489e8f597d9489cc8030aa9be065, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 2ea188b08b4427f4cb7caea4992a64f1, type: 3}
+    - target: {fileID: 6025952916344356880, guid: 78ec489e8f597d9489cc8030aa9be065, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

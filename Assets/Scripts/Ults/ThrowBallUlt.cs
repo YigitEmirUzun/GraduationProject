@@ -8,10 +8,16 @@ public class ThrowBallUlt : Ults
 
     public override void Activate(GameObject player, PlayerComponents playerComponents)
     {
-        Vector2 moveInput = playerComponents.playerController.moveInput;
-        base.Activate(player, playerComponents);
+        CameraFollow camera = GameObject.FindAnyObjectByType<CameraFollow>();
+        camera.hasCameraShaken = false;
+        camera.ShakeCamera(0.15f, 0.3f, 1, 20, 0.6f);
         
-        GameObject newCircle = Instantiate(circle, player.transform.position, player.transform.rotation);
+        Vector2 moveInput = playerComponents.playerController.moveInput.normalized;
+        base.Activate(player, playerComponents);
+
+        Vector3 positions = new Vector3(player.transform.position.x, 2.5f, player.transform.position.z);
+        
+        GameObject newCircle = Instantiate(circle, positions, player.transform.rotation);
         
         newCircle.GetComponent<AttackHitbox>().Initialize(this.damage, this.knockback, false);
 
@@ -30,8 +36,8 @@ public class ThrowBallUlt : Ults
             else { targetPos = newCircle.transform.position - (newCircle.transform.right * 30); }
         }
         targetPos = targetPos + Vector3.up * 3;
-        newCircle.transform.DOMove(targetPos, 1.99f);
-        newCircle.transform.DOScale(10, 1f).SetEase(Ease.OutQuad);
+        newCircle.transform.DOMove(targetPos, 0.7f);
+        newCircle.transform.DOScale(6, 1f).SetEase(Ease.OutQuad);
 
     }
 }

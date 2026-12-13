@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: ManaReward
   m_EditorClassIdentifier: Assembly-CSharp::ManaReward
   rewardName: ManaReward
-  description: Restores mana by 50%.
+  description: Restores mana by 25%.
   godName: Sorcerer
   rarityWeight: 60
   godImage: {fileID: 21300000, guid: e664b488e6ca29c48a4cc358ff4a22af, type: 3}
+  manaPercent: 0.25

@@ -12,17 +12,18 @@ Shader "Custom/URP_SpriteRimLight"
 
         [Header(Scene Lighting)]
         _LightInfluence ("Light Influence", Range(0, 1)) = 1
-        _ShadowColor ("Darkest Color (no light)", Color) = (0.35, 0.3, 0.5, 1)
-        _AmbientAmount ("Ambient Amount", Range(0, 2)) = 1
-        _MainLightAmount ("Main Light Amount", Range(0, 2)) = 1
+        _ShadowColor ("Darkest Color (no light)", Color) = (0.2, 0.15, 0.3, 1)
+        _AmbientAmount ("Ambient Amount", Range(0, 2)) = 0.7
+        _MainLightAmount ("Main Light Amount", Range(0, 2)) = 0.8
         _PointLightAmount ("Point Light Amount", Range(0, 3)) = 1
+        [Toggle] _ReceiveShadows ("Receive Main Light Shadows", Float) = 1
 
         [Header(Rim Light)]
         _RimWidth ("Rim Width (UV)", Range(0.001, 0.15)) = 0.03
-        _RimIntensity ("Rim Intensity", Range(0, 5)) = 1.5
-        _RimSoftness ("Rim Softness", Range(0.1, 3)) = 1
+        _RimIntensity ("Rim Intensity", Range(0, 5)) = 3
+        _RimSoftness ("Rim Softness", Range(0.1, 3)) = 1.5
         _RimColorTint ("Rim Color Tint", Color) = (1,1,1,1)
-        _MainRimAmount ("Main (Directional) Rim Amount", Range(0, 2)) = 1
+        _MainRimAmount ("Main (Directional) Rim Amount", Range(0, 2)) = 0.4
     }
 
     SubShader
@@ -46,6 +47,10 @@ Shader "Custom/URP_SpriteRimLight"
             #pragma multi_compile _ _FORWARD_PLUS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 
+            // Ana ýþýk gölgesini almak için
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT
+
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
@@ -63,6 +68,7 @@ Shader "Custom/URP_SpriteRimLight"
                 half _AmbientAmount;
                 half _MainLightAmount;
                 half _PointLightAmount;
+                half _ReceiveShadows;
                 half _RimWidth;
                 half _RimIntensity;
                 half _RimSoftness;
@@ -161,11 +167,14 @@ Shader "Custom/URP_SpriteRimLight"
 
                 half3 rimTotal = 0;
 
-                // Ana (Directional) ýþýk: aydýnlatma + rim
-                Light mainLight = GetMainLight();
+                // Ana (Directional) ýþýk: aydýnlatma (gölgeli) + rim
+                float4 shadowCoord = TransformWorldToShadowCoord(P);
+                Light mainLight = GetMainLight(shadowCoord);
                 half mainFacing = saturate(dot(mainLight.direction, viewDir) * 0.5h + 0.5h);
-                lighting += mainLight.color * mainFacing * _MainLightAmount;
+                half mainShadow = lerp(1.0h, mainLight.shadowAttenuation, _ReceiveShadows);
+                lighting += mainLight.color * mainFacing * mainShadow * _MainLightAmount;
 
+                // Rim gölgeden etkilenmez
                 half mainEdge = ComputeRimEdge(mainLight.direction, IN.uv, tex.a,
                                                dp1, dp2, du1, du2, det, d11, d12, d22);
                 rimTotal += mainLight.color * mainEdge * _MainRimAmount;

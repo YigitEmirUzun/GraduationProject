@@ -530,7 +530,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5205377481684328508, guid: 0395f407c4599d34d8dae1efda80e1c7, type: 3}
       propertyPath: sceneToLoad
-      value: Biome1 3
+      value: Biome1 1
       objectReference: {fileID: 0}
     - target: {fileID: 5205377481684328508, guid: 0395f407c4599d34d8dae1efda80e1c7, type: 3}
       propertyPath: nextSceneSpawnPoint
@@ -1186,7 +1186,7 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 1
-  m_Color: {r: 1, g: 0.97128797, b: 0.9339622, a: 1}
+  m_Color: {r: 1, g: 0.96769273, b: 0.83584905, a: 1}
   m_Intensity: 2
   m_Range: 10
   m_SpotAngle: 30

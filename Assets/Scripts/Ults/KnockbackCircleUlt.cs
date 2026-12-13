@@ -12,9 +12,10 @@ public class KnockbackCircleUlt : Ults
         GameObject newCircle = Instantiate(circle, player.transform.position, Quaternion.identity);
         newCircle.GetComponent<AttackHitbox>().Initialize(this.damage, this.knockback, false);
         
-        newCircle.transform.DOScale(10,0.19f).SetEase(Ease.OutQuad).OnComplete(() => {
+        newCircle.transform.DOScale(10,0.08f).SetEase(Ease.OutQuad).OnComplete(() => {
             playerComponents.playerAttack.canAttack = true;
             playerComponents.playerController.canMove = true;
+            Destroy(newCircle);
         });
 
     }

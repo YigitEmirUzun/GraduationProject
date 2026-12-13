@@ -6,4 +6,5 @@ public class PlayerComponents : MonoBehaviour
     public PlayerController playerController;
     public PlayerAttack playerAttack;
     public PlayerResources playerResources;
+    public PlayerAnimations playerAnimations;
 }

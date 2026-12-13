@@ -51,7 +51,6 @@ public class RewardManager : MonoBehaviour
     private void Start()
     {
         followCamera = FindAnyObjectByType<CameraFollow>();
-        playerComponents = FindAnyObjectByType<PlayerComponents>();
         currentRewardPool = new List<RoomRewards>(allRewards);
     }
 
@@ -77,6 +76,7 @@ public class RewardManager : MonoBehaviour
 
     public void ShowRewards()
     {
+        playerComponents = FindAnyObjectByType<PlayerComponents>();
         SetRewards();
         fadeImage.DOFade(0.95f, 0.2f).OnComplete(() => { Time.timeScale = 0.001f; });
         rewardsCanvas.enabled = true;
@@ -89,21 +89,21 @@ public class RewardManager : MonoBehaviour
     }
 
     // Can Yenileme odulu
-    public void HealPlayer()
+    public void HealPlayer(float healPercent)
     {
         Time.timeScale = 1f;
         fadeImage.DOFade(0f, 0.2f);
-        playerComponents.playerHealth.Heal(playerComponents.playerHealth.maxHealth * 0.2f);
+        playerComponents.playerHealth.Heal(playerComponents.playerHealth.maxHealth * healPercent);
         rewardsCanvas.enabled = false;
         EnablePlayerComponents();
     }
 
     // Mana Yenileme odulu
-    public void RestorePlayerMana()
+    public void RestorePlayerMana(float manaPercent)
     {
         Time.timeScale = 1f;
         fadeImage.DOFade(0f, 0.2f);
-        playerComponents.playerHealth.RestoreMana(playerComponents.playerHealth.maxMana * 0.5f);
+        playerComponents.playerHealth.RestoreMana(playerComponents.playerHealth.maxMana * manaPercent);
         rewardsCanvas.enabled = false;
         EnablePlayerComponents();
     }

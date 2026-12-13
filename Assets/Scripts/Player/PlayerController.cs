@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,6 +16,8 @@ public class PlayerController : MonoBehaviour
     public GameObject sprite;
 
     public bool canMove = true;
+    private bool canDash = true;
+    private bool dashing = false;
 
     public float speed;
     public float currentSpeed;
@@ -45,10 +48,21 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         moveInput = inputAction.Player.Move.ReadValue<Vector2>();
-        if (canMove)
+        if (canMove && playerAnimations.currentDir == PlayerAnimations.DirectionState.Horizontal)
         {
             XDirection();
         }
+
+        if (Mathf.Abs(moveInput.x) > 0.3f || Mathf.Abs(moveInput.y) > 0.3f)
+        {
+            if (moveInput.y > Mathf.Abs(moveInput.x) + 0.2f) 
+            {
+                playerAnimations.currentDir = PlayerAnimations.DirectionState.Up;
+            }
+            else { playerAnimations.currentDir = PlayerAnimations.DirectionState.Horizontal; }
+        }
+
+        AnimationConditions();
     }
 
     private void FixedUpdate()
@@ -58,49 +72,66 @@ public class PlayerController : MonoBehaviour
         Vector3 direction = transform.right * moveInput.x * currentSpeed + transform.forward * moveInput.y * (currentSpeed + 3);
         if (canMove)
         {
-            rb.linearVelocity = new Vector3(direction.x, rb.linearVelocity.y, direction.z);
-            
-        }    
+            if (Mathf.Abs(moveInput.x) > 0.3f || Mathf.Abs(moveInput.y) > 0.3f)
+            {
+                rb.linearVelocity = new Vector3(direction.x, rb.linearVelocity.y, direction.z);
+            }
+            else
+            {
+                rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
+            }
 
-        AnimationConditions();
+        }
+        
+
+        
     }
 
     private void OnEnable()
-    {
-        inputAction.Enable();
+    { 
+        if (instance != null && instance == this)
+        {
+            inputAction.Enable();
 
-        inputAction.Player.Attack.performed += OnAttack;
-        inputAction.Player.Exploit.performed += OnExploit;
-        inputAction.Player.Ulti.performed += OnUlti;
-        inputAction.Player.Special.performed += OnSpecial;
+            inputAction.Player.Attack.performed += OnAttack;
+            inputAction.Player.Exploit.performed += OnExploit;
+            inputAction.Player.Ulti.performed += OnUlti;
+            inputAction.Player.Special.performed += OnSpecial;
+            inputAction.Player.Dash.performed += OnDash;
+        }
     }
 
     private void OnDisable()
     {
-        inputAction.Player.Attack.performed -= OnAttack;
-        inputAction.Player.Exploit.performed -= OnExploit;
-        inputAction.Player.Ulti.performed -= OnUlti;
-        inputAction.Player.Special.performed -= OnSpecial;
 
-        inputAction.Disable();      
+        if (instance != null && instance == this)
+        {
+            inputAction.Player.Attack.performed -= OnAttack;
+            inputAction.Player.Exploit.performed -= OnExploit;
+            inputAction.Player.Ulti.performed -= OnUlti;
+            inputAction.Player.Special.performed -= OnSpecial;
+            inputAction.Player.Dash.performed -= OnDash;
+
+            inputAction.Disable();
+        }
     }
 
     private void XDirection()
     {
-        if(moveInput.x > 0.5)
+        if(moveInput.x > 0.3)
         {
             sprite.transform.localScale = new Vector3(1, 1, 1);
         }
-        else if(moveInput.x < -0.5) { sprite.transform.localScale = new Vector3(-1, 1, 1); }
+        else if(moveInput.x < -0.3) { sprite.transform.localScale = new Vector3(-1, 1, 1); }
     }
 
     public void AnimationConditions()
     {
-        if ((moveInput.x != 0 || moveInput.y != 0) && !playerAttack.attacking)
+        if ((Mathf.Abs(moveInput.x) > 0.3|| Mathf.Abs(moveInput.y) > 0.3) && !playerAttack.attacking && !playerAttack.exploit && !dashing)
         {
             playerAnimations.currentState = PlayerAnimations.PlayerState.Run;
         }
-        else if (moveInput.x == 0 && moveInput.y == 0 && !playerAttack.attacking)
+        else if (moveInput.x == 0 && moveInput.y == 0 && !playerAttack.attacking && !playerAttack.exploit && !dashing)
         {
             playerAnimations.currentState = PlayerAnimations.PlayerState.Idle;
         }
@@ -125,5 +156,46 @@ public class PlayerController : MonoBehaviour
     private void OnSpecial(InputAction.CallbackContext context)
     {
         playerResources.UseSpecial();
+    }
+
+    private void OnDash(InputAction.CallbackContext context)
+    {
+        if (canDash && canMove)
+        {
+            StartCoroutine(DashRoutine());
+        }
+    }
+
+    IEnumerator DashRoutine()
+    {
+        dashing = true;
+        playerAnimations.currentState = PlayerAnimations.PlayerState.Dash;
+        canDash = false;
+        Vector3 dir = transform.right * moveInput.x + transform.forward * moveInput.y;
+        rb.linearVelocity = Vector3.zero;
+        canMove = false;
+        playerAttack.canAttack = false;
+
+        if(dir.sqrMagnitude < 0.01f)
+        {
+            if(sprite.transform.localScale.x < 0)
+            {
+                dir = -transform.right;
+            }
+            else
+            {
+                dir = transform.right;
+            }
+        }
+        rb.AddForce(dir.normalized * 300,ForceMode.Impulse);
+        yield return new WaitForSeconds(0.2f);
+        rb.linearVelocity = Vector3.zero;
+        dashing = false;
+        canMove = true;
+        playerAttack.canAttack = true;
+        playerAnimations.currentState = PlayerAnimations.PlayerState.Idle;
+        yield return new WaitForSeconds(0.3f);
+        canDash = true;
+
     }
 }

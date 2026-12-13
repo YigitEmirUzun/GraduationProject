@@ -48,13 +48,13 @@ public class CameraFollow : MonoBehaviour
 
     }
 
-    public void ShakeCamera(float orthoSize = 0.15f, float punchDuration = 0.05f, float shakeStrength = 0.5f, int vibration = 2)
+    public void ShakeCamera(float orthoSize = 0.15f, float punchDuration = 0.05f, float shakeStrength = 0.5f, int vibration = 2, float shakeTime = 0.08f)
     {
         if(!hasCameraShaken)
         {
             hasCameraShaken=true;
             mainCamera.DOOrthoSize(mainCamera.orthographicSize - orthoSize, punchDuration).SetEase(Ease.OutBounce).SetLoops(2, LoopType.Yoyo).SetUpdate(true);
-            mainCamera.DOShakePosition(0.08f, shakeStrength, vibration, 10).SetUpdate(true).OnComplete(() => { hasCameraShaken = false; });
+            mainCamera.DOShakePosition(shakeTime, shakeStrength, vibration, 10).SetUpdate(true).OnComplete(() => { hasCameraShaken = false; });
         }
     }
 

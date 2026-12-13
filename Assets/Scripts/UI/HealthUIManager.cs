@@ -15,14 +15,27 @@ public class HealthUIManager : MonoBehaviour
     public TextMeshProUGUI soulText;
 
     public PlayerHealth playerHealth;
+    public PlayerResources playerResources;
+
+    public Ults currentUlti;
+    public TextMeshProUGUI ultiName;
+    public TextMeshProUGUI ultiTime;
+    public Image ultiTimeFiller;
 
 
 
     private void Awake()
     {
-        playerHealth = FindFirstObjectByType<PlayerHealth>();
         UpdateHealthUI(playerHealth.currentHealth, playerHealth.maxHealth, PlayerHealth.ChangeType.Increase);
         UpdateManaUI(playerHealth.currentMana, playerHealth.maxMana, PlayerHealth.ChangeType.Increase);
+
+        ultiName.text = playerResources.currentUlti.name;
+    }
+
+    private void Update()
+    {
+        ultiTimeFiller.fillAmount = playerResources.ultiCooldown / currentUlti.coolDown;
+        ultiTime.text = Mathf.FloorToInt(playerResources.ultiCooldown).ToString();
     }
 
 

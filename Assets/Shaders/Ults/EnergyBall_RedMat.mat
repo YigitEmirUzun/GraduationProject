@@ -29,8 +29,8 @@ Material:
     - _EdgeGlow: 1.5
     - _Fade: 1
     - _FresnelPower: 0.5
-    - _GlowIntensity: 2.5
-    - _GlowPower: 5.5
+    - _GlowIntensity: 3
+    - _GlowPower: 4.27
     - _GlowSize: 0.37
     - _NoiseScale: 4
     - _NoiseSpeed: 0.8
@@ -39,6 +39,6 @@ Material:
     m_Colors:
     - _Color: {r: 3.1276681, g: 0.72887796, b: 0, a: 1}
     - _CoreColor: {r: 1, g: 0.07382533, b: 0, a: 1}
-    - _GlowColor: {r: 1.0506555, g: 0.012216922, b: 0, a: 1}
+    - _GlowColor: {r: 1.4027075, g: 0.27406737, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

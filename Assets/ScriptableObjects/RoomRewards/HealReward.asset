@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: HealReward
   m_EditorClassIdentifier: Assembly-CSharp::HealReward
   rewardName: HealReward
-  description: Restores health by 20%.
+  description: Restores health by 10%.
   godName: Sorcerer
   rarityWeight: 25
   godImage: {fileID: 21300000, guid: 19b732eb1459a9e4484bc26d9763d44f, type: 3}
+  healPercent: 0.1

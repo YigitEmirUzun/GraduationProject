@@ -13,7 +13,7 @@ public class PlayerSpawn : MonoBehaviour
         if (player == null) { Debug.Log("oyuncu bulunamadý!"); }
 
         playerSpawnPoint = GameObject.Find(SceneTransition.spawnPoint);
-        if (playerSpawnPoint == null) { Debug.Log("spawn noktasý bulunamadý!"); }
+        if (playerSpawnPoint == null) { playerSpawnPoint = GameObject.Find("RoomSpawnPoint"); }
 
         Debug.Log(SceneTransition.spawnPoint);
 

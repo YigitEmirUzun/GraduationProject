@@ -21,14 +21,11 @@ EditorBuildSettings:
     path: Assets/Scenes/Biome1/Biome1 1.unity
     guid: f51c025f78cd70e44ab6c2253105be87
   - enabled: 1
+    path: Assets/Scenes/Biome1/Biome1 2.unity
+    guid: eb66d7386b794a746ac411e07ce6e953
+  - enabled: 1
     path: Assets/Scenes/Biome1/Biome1 3.unity
-    guid: 77d4fbfad17443b4db94b01823303875
-  - enabled: 1
-    path: Assets/Scenes/RoomTry.unity
-    guid: 5df9eb53d6605dc4aa10c1dcdfc2cc8f
-  - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    guid: 003f39163c79a134cac9e99f5f6ebb09
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
